@@ -1,3 +1,8 @@
+{{ $specPages := where .Site.RegularPages "Section" "spec" }}
+{{ $specHref := "/spec/" }}
+{{ if gt (len $specPages) 0 }}
+  {{ $specHref = (index (sort $specPages ".Params.version" "rev") 0).RelPermalink }}
+{{ end }}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -57,7 +62,7 @@
       <nav>
         <a class="logo" href="{{ "/" | relURL }}"><img src="{{ "cbxy-logo.png" | relURL }}" alt="CBXY" height="32"></a>
         <span class="links">
-          <a href="{{ "/spec/" | relURL }}">Full spec</a>
+          <a href="{{ $specHref | relURL }}">Full spec</a>
           <a href="{{ .Site.Params.github }}">GitHub</a>
         </span>
       </nav>
