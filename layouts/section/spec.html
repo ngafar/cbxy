@@ -1,9 +1,0 @@
-{{ define "main" }}
-  <h1>{{ .Title }}</h1>
-  {{ .Content }}
-  <ul class="spec-list">
-    {{ range sort .RegularPages ".Params.version" "rev" }}
-    <li><a href="{{ .RelPermalink }}">Version {{ .Params.version }}</a></li>
-    {{ end }}
-  </ul>
-{{ end }}
