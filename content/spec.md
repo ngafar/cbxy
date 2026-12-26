@@ -1,4 +1,8 @@
-# CBXY Format Specification
+---
+title: "CBXY Format Specification"
+description: "The CBXY sidecar file format for comic panel geometry, version 0.1.0."
+weight: 1
+---
 
 **Version:** 0.1.0  
 **Status:** finalized for version 0.1.0 (future versions may extend the format)  

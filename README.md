@@ -2,7 +2,7 @@
 
 A sidecar file format for defining comic panel geometry.
 
-[View the specification](https://cbxy.gafar.org)
+[View the specification](https://cbxy.gafar.org/spec/)
 
 ## Objectives
 
