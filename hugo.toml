@@ -1,0 +1,12 @@
+baseURL = 'https://cbxy.gafar.org/'
+locale = 'en-us'
+title = 'CBXY'
+
+disableKinds = ['taxonomy', 'term']
+
+[markup.highlight]
+  noClasses = false
+
+[params]
+  description = 'A sidecar file format for defining comic panel geometry.'
+  github = 'https://github.com/ngafar/cbxy'

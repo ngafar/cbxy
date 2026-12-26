@@ -1,0 +1,99 @@
+{{ $specPages := where .Site.RegularPages "Section" "spec" }}
+{{ $specHref := "/spec/" }}
+{{ if gt (len $specPages) 0 }}
+  {{ $specHref = (index (sort $specPages ".Params.version" "rev") 0).RelPermalink }}
+{{ end }}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ .Site.Title }} — {{ .Site.Params.description }}{{ else }}{{ .Title }} — {{ .Site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ .Description | default .Site.Params.description }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+  <style>
+    /* No frameworks. No images. No JavaScript. Just text. */
+    html {
+      --s: 50px; /* control the size */
+      --c1: #d5d7e1;
+      --c2: #dbdee1;
+      background:
+        conic-gradient(at 25% 25%, #0000 75%, var(--c1) 0) var(--s) var(--s),
+        repeating-conic-gradient(at 25% 25%, var(--c1) 0 25%, var(--c2) 0 50%);
+      background-size: calc(2*var(--s)) calc(2*var(--s));
+      background-attachment: fixed;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      color: #111;
+    }
+    .page {
+      max-width: 42em;
+      margin: 2em auto;
+      background: #fff;
+      padding: 2em;
+      /* Layered shadow (per Josh Comeau, "Designing shadows"): several low-opacity
+         layers instead of one heavy blur — a tight contact shadow for grounding
+         plus progressively larger, softer ambient layers for lift. Tinted with a
+         dark slate rather than pure black so it sits gently on the cool background. */
+      box-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.06),
+        0 2px 4px rgba(15, 23, 42, 0.05),
+        0 4px 8px rgba(15, 23, 42, 0.04),
+        0 8px 16px rgba(15, 23, 42, 0.04),
+        0 16px 32px rgba(15, 23, 42, 0.05);
+    }
+    footer { border-top: 1px solid #ddd; margin-top: 3em; padding-top: 1em; font-size: 0.9em; color: #555; }
+    h1, h2, h3 { line-height: 1.2; }
+    h1, h2, h3, h4, h5, h6, nav .links a { font-family: 'Permanent Marker', cursive; }
+    a { color: #0645ad; }
+    a:visited { color: #0b0080; }
+    nav { display: flex; align-items: center; margin-bottom: 1.5em; }
+    nav .logo { display: flex; align-items: center; }
+    nav .logo img { display: block; height: 32px; width: auto; }
+    nav .links { margin-left: auto; display: flex; align-items: center; gap: 1.25em; }
+    nav .links a, nav .links a:visited { color: #000; text-decoration: none; }
+    code {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.9em;
+      background: #f5f5f5;
+      padding: 0.1em 0.3em;
+    }
+    pre {
+      background: #f5f5f5;
+      padding: 0.75em;
+      overflow-x: auto;
+    }
+    pre code { background: none; padding: 0; }
+    table { border-collapse: collapse; margin: 1em 0; }
+    th, td { border: 1px solid #999; padding: 0.35em 0.6em; text-align: left; }
+    th { background: #f0f0f0; }
+    hr { border: 0; border-top: 1px solid #ddd; margin: 2em 0; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <nav>
+        <a class="logo" href="{{ "/" | relURL }}"><img src="{{ "cbxy-logo.png" | relURL }}" alt="CBXY" height="32"></a>
+        <span class="links">
+          <a href="{{ $specHref | relURL }}">Full spec</a>
+          <a href="{{ .Site.Params.github }}">GitHub</a>
+        </span>
+      </nav>
+    </header>
+
+    <main>
+      {{ block "main" . }}{{ end }}
+    </main>
+
+    <footer>
+      <p>CBXY is available under the <a href="{{ .Site.Params.github }}/blob/main/LICENSE">MIT License</a>.</p>
+    </footer>
+  </div>
+</body>
+</html>
