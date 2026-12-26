@@ -6,6 +6,9 @@
 
 A sidecar file format for defining comic panel geometry.
 
+> [!NOTE]  
+> This repository contains the source code for the CBXY website. The latest version of the specification is available at [cbxy.gafar.org](https://cbxy.gafar.org/)
+
 [View the specification](https://cbxy.gafar.org/spec/)
 
 ## Objectives
