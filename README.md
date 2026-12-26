@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="static/cbxy-logo.png" alt="CBXY" width="240">
+</p>
+
 # CBXY
 
 A sidecar file format for defining comic panel geometry.
