@@ -1,21 +1,25 @@
 # CBXY
 
-CBXY is a sidecar format that describes the position and reading order of panels in a comic. Reading software can use this information to provide a guided, panel-by-panel viewing experience.
+A sidecar file format for defining comic panel geometry.
 
-[Try the demo](https://ngafar.github.io/cbxy/demo/).
+[View the specification](https://cbxy.gafar.org)
 
-## A Brief Introduction
+## Objectives
 
-A `.cbxy` file is a ZIP archive of JSON files (same idea as CBZ, but metadata instead of images).
+CBXY is a sidecar file format that stores the coordinates of individual panels in a corresponding CBZ or CBR file. Once a comic's panels are mapped out, reading software can use this information to create a guided, panel-by-panel reading experience.
+
+## Example
+
+A `.cbxy` file is a ZIP archive of JSON files (same idea as CBZ, but with metadata instead of images).
 
 ```text
 book.cbz                         book.cbxy
 ├── page-001.jpg                 ├── page-001.json
 ├── page-002.jpg                 ├── page-002.json
-└── Art/page-003.png             └── Art/page-003.json
+└── page-003.jpg                 └── page-003.json 
 ```
 
-Coordinates are normalized fractions of the page (`0–1`), so they survive resize. Array order is reading order.
+Coordinates are expressed as normalized fractions of the page (0–1), so they remain valid if the page is resized. The order of panels in the array determines the reading order.
 
 ```json
 {
@@ -29,12 +33,12 @@ Coordinates are normalized fractions of the page (`0–1`), so they survive resi
 }
 ```
 
-The full specification is [spec/v0.1.0.md](spec/v0.1.0.md).
+## Comparison with Other Formats
 
-## Tools
+There appears to be no other open standard for mapping comic panels. The closest point of comparison is Amazon's Kindle Comic Creator. However, its underlying format is proprietary and limited to the Kindle ecosystem.
+
+## Getting Started
+
+The following tools are available for working with CBXY files.
 
 - [cbxy-toolkit](https://github.com/ngafar/cbxy-toolkit) — A Python library with a web interface for creating, editing, and previewing CBXY files.
-
-## License
-
-MIT
