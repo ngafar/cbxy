@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="static/cbxy-logo.png" alt="CBXY" width="240">
+  <img src="cbxy-logo.png" alt="CBXY" width="240">
 </p>
 
 ---
