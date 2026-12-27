@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="spec/0.1.0.md">full spec (v0.1.0)</a> · <a href="demo/">demo (coming soon)</a>
+  <a href="spec/0.1.0.md">Full spec (v0.1.0)</a> · <a href="#">Demo (coming soon)</a>
 </p>
 
 ---
