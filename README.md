@@ -2,6 +2,10 @@
   <img src="cbxy-logo.png" alt="CBXY" width="240">
 </p>
 
+<p align="center">
+  <a href="spec/0.1.0.md">full spec (v0.1.0)</a> · <a href="demo/">demo (coming soon)</a>
+</p>
+
 ---
 
 A sidecar file format for defining comic panel geometry.
