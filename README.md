@@ -4,11 +4,6 @@
 
 ---
 
-A sidecar file format for defining comic panel geometry.
-
-> [!NOTE]  
-> This repository contains the source code for the CBXY website. The latest version of the specification is available at [cbxy.gafar.org](https://cbxy.gafar.org/)
-
 ## Objectives
 
 CBXY is a sidecar file format that stores the coordinates of individual panels in a corresponding CBZ or CBR file. Once a comic's panels are mapped out, reading software can use this information to create a guided, panel-by-panel reading experience.
