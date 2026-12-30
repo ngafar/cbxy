@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="spec/0.1.0.md">Full spec (v0.1.0)</a> · Demo (coming soon)
+  <a href="spec/0.1.0.md">Full spec (v0.1.0)</a> ·  <a href="https://cbxy-demo.ngafar.workers.dev/">Demo</a>
 </p>
 
 ---
