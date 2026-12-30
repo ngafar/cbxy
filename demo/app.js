@@ -57,16 +57,14 @@ function resetView() {
 
 function updateStatus() {
   const total = state.book.pages.length;
-  let text;
-  if (!state.guided) {
-    text = `Page ${state.pageIndex + 1}/${total}`;
-  } else {
+  let text = currentPage().label || `Page ${state.pageIndex + 1}/${total}`;
+  if (state.guided) {
     const p = panels();
     const view =
       state.panelIndex < 0
-        ? `panel 0/${p.length}`
+        ? "Full page"
         : `panel ${state.panelIndex + 1}/${p.length}`;
-    text = `Page ${state.pageIndex + 1}/${total} · ${view}`;
+    text += ` · ${view}`;
   }
   if (cameraOverridden()) {
     text += ` · ${Math.round(state.userZoom * 100)}%`;
@@ -268,7 +266,7 @@ function loadPageImage() {
     img.addEventListener("load", onLoad);
     img.dataset.src = page.image;
     img.src = page.image;
-    img.alt = page.name;
+    img.alt = page.label ? `${state.book.title} · ${page.label}` : page.name;
   });
 }
 

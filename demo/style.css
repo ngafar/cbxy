@@ -60,6 +60,12 @@ body {
   gap: 0.5rem;
 }
 
+.controls a {
+  align-self: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 button {
   background: transparent;
   border: 1px solid var(--border);
@@ -90,6 +96,29 @@ button.active {
 
 .viewport.is-panning {
   cursor: grabbing;
+}
+
+@media (max-width: 720px) {
+  .bar {
+    flex-direction: column;
+    align-items: stretch;
+    height: 92px;
+    padding: 6px 8px;
+    gap: 4px;
+  }
+
+  .controls {
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  button {
+    padding-inline: 0.45rem;
+  }
+
+  .viewport {
+    height: calc(100% - 92px);
+  }
 }
 
 .turn {
