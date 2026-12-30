@@ -1,0 +1,1 @@
+To deploy, login to Cloudflare and find the cbxy-demo worker. Then select, new deployment, and drag the demo folder into Cloudflare.
