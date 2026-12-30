@@ -1,4 +1,4 @@
-name: Deploy demo to Cloudflare Pages
+name: Deploy demo to Cloudflare Workers
 
 on:
   workflow_dispatch:
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 
-concurrency: cloudflare-pages-demo
+concurrency: cloudflare-worker-cbxy-demo
 
 jobs:
   deploy:
@@ -25,7 +25,4 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          PROJECT_NAME: ${{ vars.CLOUDFLARE_PAGES_PROJECT }}
-        run: |
-          : "${PROJECT_NAME:?Set the CLOUDFLARE_PAGES_PROJECT repository variable}"
-          npx --yes wrangler@4 pages deploy demo --project-name "$PROJECT_NAME" --branch main
+        run: npx --yes wrangler@4 deploy --assets ./demo --name cbxy-demo --compatibility-date 2025-09-09
